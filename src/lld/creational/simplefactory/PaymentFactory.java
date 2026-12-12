@@ -9,6 +9,5 @@ public class PaymentFactory {
             case "NetBanking" -> new NetBankingPayment();
             default -> throw  new IllegalArgumentException("Invalid type");
         };
-    }
-    
+    } 
 }
