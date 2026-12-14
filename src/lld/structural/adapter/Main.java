@@ -1,21 +1,22 @@
 package lld.structural.adapter;
 
-interface Payment  {
-    void pay(int amount);
+interface PaymentProcessor{
+    void pay(double amount);
 }
-class LegacyGateway  {
-    void charge(int paise) {
-        System.out.println(paise);
+
+class UpiPayment implements PaymentProcessor{
+    @Override
+    public void pay(double amount){
+        System.out.println("System is pay amount"+amount);
     }
 }
-record Adapter(LegacyGateway gateway) implements Payment  {
-    public void pay(int amount) {
-        gateway.charge(Math.multiplyExact(amount,100));
-    }
-}
+
+
 public class Main  {
     public static void main(String[] a) {
-        Payment p=new Adapter(new LegacyGateway());
-        p.pay(100);
+
+        UpiPayment payment = new UpiPayment();
+        payment.pay(500);
+        
     }
 }
